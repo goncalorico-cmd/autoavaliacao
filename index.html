@@ -222,6 +222,7 @@
           Classifique cada um dos itens de 1 a 5 tendo em conta que: (1 = Muito Fraco/Nunca; 2 = Pouco/Quase Nunca; 3 = Às vezes; 4 = Bastante/Quase sempre; 5 = Muito/Sempre).
         </div>
         
+        <!-- Local onde as perguntas serão injetadas na ordem correta -->
         <div id="perguntasInjetadas"></div>
         
         <h3 style="color:var(--valsassina-blue); font-size:0.9em; margin-top:40px; text-transform:uppercase; font-weight:800;">Assinale os pontos fortes do seu trabalho como professor/a</h3>
@@ -272,7 +273,6 @@
   </div>
 
   <script>
-    // URL DO SEU GOOGLE APPS SCRIPT (WEB APP)
     const scriptURL = 'https://script.google.com/macros/s/AKfycbwP7rg6PanqfaQAWXFuk0dWnuWaQ9SB9BskV3lN9CqLAQ05COkvxN-y-Tb3kLqBZYOI5g/exec';
 
     function toggleProjetos(valor) {
@@ -294,6 +294,7 @@
       }
     }
     
+    // Lista de perguntas rigorosamente idêntica à original
     const perguntas = [
       "Levo as aulas bem preparadas", 
       "Explico de forma clara e organizada", 
@@ -307,25 +308,34 @@
       "Em geral, o meu trabalho como docente é o adequado"
     ];
     
+    // Escala idêntica à original
     const legendas = ["Muito Fraco/Nunca", "Pouco/Quase Nunca", "Às vezes", "Bastante/Quase sempre", "Muito/Sempre"];
     const container = document.getElementById("perguntasInjetadas");
     
+    // Geração controlada e ordenada das perguntas
     perguntas.forEach((texto, i) => {
       let opts = "";
+      const numPergunta = i + 1;
+      
       [1,2,3,4,5].forEach((v, idx) => {
-        opts += `<div class="option-item"><input type="radio" id="p${i+1}_${v}" name="p${i+1}" value="${v}" required><label for="p${i+1}_v${v}"><div class="radio-button">${v}</div><div class="label-text">${legendas[idx]}</div></label></div>`;
+        // CORREÇÃO AQUI: O 'id' do input e o 'for' do label agora coincidem na perfeição (ex: p1_1)
+        opts += `<div class="option-item">
+                   <input type="radio" id="p${numPergunta}_${v}" name="p${numPergunta}" value="${v}" required>
+                   <label for="p${numPergunta}_${v}">
+                     <div class="radio-button">${v}</div>
+                     <div class="label-text">${legendas[idx]}</div>
+                   </label>
+                 </div>`;
       });
-      container.innerHTML += `<div class="pergunta-card"><span class="pergunta-texto">${i+1}. ${texto}</span><div class="options-grid">${opts}</div></div>`;
+      container.innerHTML += `<div class="pergunta-card"><span class="pergunta-texto">${numPergunta}. ${texto}</span><div class="options-grid">${opts}</div></div>`;
     });
     
-    // CAPTURA DO FORMULÁRIO E ENVIO VIA API PARA O GOOGLE SHEETS
     document.getElementById("surveyForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
       btn.disabled = true; 
       btn.innerText = "A GUARDAR...";
       
-      // Envio dos dados usando FormData e o método Fetch compatível com o GitHub
       fetch(scriptURL, { 
         method: 'POST', 
         body: new FormData(this), 
