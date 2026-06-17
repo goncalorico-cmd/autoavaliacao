@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inquérito Auto-Avaliação 2026</title>
+  <style>
+    :root { 
+      --valsassina-blue: #002137;
+      --bg-light: #f4f7fa; 
+      --card-bg: #ffffff; 
+      --text-main: #1e293b; 
+      --text-dim: #64748b; 
+    }
+    body { 
+      font-family: "Inter", sans-serif;
+      background: var(--bg-light); 
+      color: var(--text-main); 
+      margin: 0; 
+      padding: 20px; 
+      display: flex; 
+      justify-content: center;
+    }
+    .container { 
+      max-width: 800px; 
+      width: 100%; 
+      background: var(--card-bg); 
+      padding: 40px; 
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,33,55,0.05); 
+      border: 1px solid #e2e8f0; 
+    }
+    .header { 
+      text-align: center;
+      margin-bottom: 40px; 
+    }
+    .logo { 
+      max-width: 80px; 
+      height: auto; 
+      margin-bottom: 20px; 
+      display: block;
+      margin-left: auto; 
+      margin-right: auto; 
+      image-rendering: -webkit-optimize-contrast; 
+    }
+    h1 { 
+      color: var(--valsassina-blue); 
+      font-size: 1.5em;
+      text-transform: uppercase; 
+      font-weight: 800; 
+      text-align: center; 
+      margin: 0; 
+    }
+    .row { 
+      display: flex;
+      gap: 15px; 
+      margin-bottom: 20px; 
+      flex-wrap: wrap; 
+    }
+    .row div { 
+      flex: 1; 
+      min-width: 140px;
+    }
+    label.field-label { 
+      display: block; 
+      font-size: 0.75em; 
+      color: var(--valsassina-blue); 
+      margin-bottom: 6px; 
+      font-weight: 800;
+      text-transform: uppercase; 
+    }
+    input[type="text"], select, textarea { 
+      width: 100%;
+      background: #fdfdfd; 
+      border: 1px solid #cbd5e1; 
+      border-radius: 10px; 
+      padding: 12px; 
+      transition: 0.3s; 
+      box-sizing: border-box; 
+      font-family: inherit; 
+      font-size: 0.95em; 
+      color: var(--text-main);
+    }
+    textarea { 
+      min-height: 80px; 
+      resize: vertical; 
+      line-height: 1.5;
+    }
+    input:focus, select:focus, textarea:focus { 
+      border-color: var(--valsassina-blue); 
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(0,33,55,0.05); 
+    }
+    .intro-text { 
+      background: #ffffff;
+      border: 1px solid #e2e8f0; 
+      border-left: 5px solid var(--valsassina-blue); 
+      border-radius: 8px; 
+      padding: 25px; 
+      margin-bottom: 35px; 
+      font-size: 0.95em; 
+      line-height: 1.6;
+    }
+    .pergunta-card { 
+      background: #ffffff; 
+      padding: 25px; 
+      border-radius: 16px; 
+      margin-bottom: 15px;
+      border: 1px solid #f1f5f9; 
+      transition: 0.2s; 
+    }
+    .pergunta-texto { 
+      display: block; 
+      margin-bottom: 25px;
+      font-size: 1.05em; 
+      color: var(--valsassina-blue); 
+      font-weight: 600; 
+    }
+    .options-grid { 
+      display: grid;
+      grid-template-columns: repeat(5, 1fr); 
+      gap: 10px; 
+    }
+    .options-conditional { 
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px; 
+      max-width: 300px; 
+      margin-top: 10px; 
+    }
+    .option-item input { 
+      display: none;
+    }
+    .option-item label { 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      cursor: pointer;
+    }
+    .radio-button { 
+      width: 100%; 
+      height: 45px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      border: 1px solid #e2e8f0; 
+      border-radius: 10px; 
+      margin-bottom: 8px; 
+      font-weight: 800; 
+      color: #94a3b8; 
+      transition: 0.2s;
+    }
+    .label-text { 
+      font-size: 0.58em; 
+      text-transform: uppercase; 
+      font-weight: 700; 
+      color: #94a3b8; 
+      text-align: center;
+    }
+    .option-item input:checked + label .radio-button { 
+      border-color: var(--valsassina-blue); 
+      color: white; 
+      background: var(--valsassina-blue);
+    }
+    .conditional-box { 
+      display: none;
+      margin-top: 15px; 
+      padding-left: 15px; 
+      border-left: 3px dashed #cbd5e1; 
+    }
+    button#submitBtn { 
+      width: 100%;
+      background: var(--valsassina-blue); 
+      color: white; 
+      padding: 20px; 
+      border: none; 
+      border-radius: 12px; 
+      font-size: 1.1em; 
+      font-weight: 800; 
+      cursor: pointer; 
+      margin-top: 40px; 
+      text-transform: uppercase;
+    }
+    button:disabled {
+      background: #bdc3c7 !important;
+      cursor: not-allowed;
+    }
+    #successArea { 
+      display: none; 
+      text-align: center; 
+      padding: 60px 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="mainContainer">
+    <div id="formContent">
+      <div class="header">
+        <img src="https://drive.google.com/thumbnail?id=1zho_jDjwIZips3SLfY4upQ3Mq6EfeV2yTqw1iCGHans&sz=w1000" class="logo" alt="Valsassina">
+        <h1>Inquérito Auto-Avaliação 2026</h1>
+      </div>
+      
+      <form id="surveyForm">
+        <div class="row">
+          <div style="flex: 1.5;">
+            <label class="field-label">Professor(a)</label>
+            <input type="text" name="professor" required placeholder="Nome do(a) Professor(a)">
+          </div>
+          <div style="flex: 1.5;">
+            <label class="field-label">Disciplinas</label>
+            <input type="text" name="disciplina" required placeholder="Disciplinas">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label class="field-label">ANO LECTIVO</label>
+            <input type="text" name="ano" value="2025/2026" readonly style="background:#f1f5f9">
+          </div>
+        </div>
+        
+        <div class="intro-text">
+          Classifique cada um dos itens de 1 a 5 tendo em conta que: (1 = Muito Fraco/Nunca; 2 = Pouco/Quase Nunca; 3 = Às vezes; 4 = Bastante/Quase sempre; 5 = Muito/Sempre).
+        </div>
+        
+        <div id="perguntasInjetadas"></div>
+        
+        <h3 style="color:var(--valsassina-blue); font-size:0.9em; margin-top:40px; text-transform:uppercase; font-weight:800;">Assinale os pontos fortes do seu trabalho como professor/a</h3>
+        <textarea name="v1" placeholder="1." style="margin-bottom:12px"></textarea>
+        <textarea name="v2" placeholder="2." style="margin-bottom:12px"></textarea>
+        <textarea name="v3" placeholder="3."></textarea>
+        
+        <h3 style="color:var(--valsassina-blue); font-size:0.9em; margin-top:30px; text-transform:uppercase; font-weight:800;">Assinale os pontos fracos do seu trabalho como professor/a</h3>
+        <textarea name="m1" placeholder="1." style="margin-bottom:12px"></textarea>
+        <textarea name="m2" placeholder="2." style="margin-bottom:12px"></textarea>
+        <textarea name="m3" placeholder="3."></textarea>
+        
+        <div class="pergunta-card" style="margin-top:40px;">
+          <span class="pergunta-texto">Promovo e Participo em projetos ou iniciativas no âmbito do Plano anual de atividades e Projetos Curriculares de Turma tendo em vista o desenvolvimento das competências dos alunos</span>
+          <div class="options-conditional">
+            <div class="option-item">
+              <input type="radio" id="proj_sim" name="proj_participa" value="Sim" required onchange="toggleProjetos(this.value)">
+              <label for="proj_sim"><div class="radio-button">Sim</div></label>
+            </div>
+            <div class="option-item">
+              <input type="radio" id="proj_nao" name="proj_participa" value="Não" required onchange="toggleProjetos(this.value)">
+              <label for="proj_nao"><div class="radio-button">Não</div></label>
+            </div>
+          </div>
+          
+          <div id="box_sim" class="conditional-box">
+            <h4 style="color:var(--valsassina-blue); font-size:0.85em; text-transform:uppercase; margin:15px 0 8px 0;">Em caso afirmativo indique quais as iniciativas propostas</h4>
+            <textarea name="proj_sim_quais" id="input_sim_quais" placeholder="Descreva aqui as iniciativas..."></textarea>
+            <h4 style="color:var(--valsassina-blue); font-size:0.85em; text-transform:uppercase; margin:15px 0 8px 0;">Com que outros professores as realizo</h4>
+            <textarea name="proj_sim_quem" id="input_sim_quem" placeholder="Indique os professores..."></textarea>
+          </div>
+          
+          <div id="box_nao" class="conditional-box">
+            <h4 style="color:var(--valsassina-blue); font-size:0.85em; text-transform:uppercase; margin:15px 0 8px 0;">Em caso negativo que propostas estaria disposto a desenvolver e com quem</h4>
+            <textarea name="proj_nao_o_que" id="input_nao_o_que" placeholder="Descreva aqui as propostas e parceiros..."></textarea>
+          </div>
+        </div>
+        
+        <button type="submit" id="submitBtn">Finalizar Submissão</button>
+      </form>
+    </div>
+    
+    <div id="successArea">
+      <div style="color:var(--valsassina-blue); font-size:1.4em; font-weight:700;">Resposta Registada!</div>
+      <p>Obrigado pela sua colaboração.</p>
+      <button onclick="location.reload()" style="background:none; border:2px solid #e2e8f0; color:var(--valsassina-blue); padding:12px 25px; border-radius:10px; cursor:pointer; margin-top:30px; font-weight:700;">Nova Resposta</button>
+    </div>
+  </div>
+
+  <script>
+    // URL DO SEU GOOGLE APPS SCRIPT (WEB APP)
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwP7rg6PanqfaQAWXFuk0dWnuWaQ9SB9BskV3lN9CqLAQ05COkvxN-y-Tb3kLqBZYOI5g/exec';
+
+    function toggleProjetos(valor) {
+      const boxSim = document.getElementById("box_sim");
+      const boxNao = document.getElementById("box_nao");
+      const inSimQuais = document.getElementById("input_sim_quais");
+      const inSimQuem = document.getElementById("input_sim_quem");
+      const inNaoOQue = document.getElementById("input_nao_o_que");
+      
+      if(valor === "Sim") {
+        boxSim.style.display = "block"; boxNao.style.display = "none";
+        inSimQuais.required = true; inSimQuem.required = true;
+        inNaoOQue.required = false; inNaoOQue.value = "";
+      } else if(valor === "Não") {
+        boxSim.style.display = "none"; boxNao.style.display = "block";
+        inSimQuais.required = false; inSimQuais.value = "";
+        inSimQuem.required = false; inSimQuem.value = "";
+        inNaoOQue.required = true;
+      }
+    }
+    
+    const perguntas = [
+      "Levo as aulas bem preparadas", 
+      "Explico de forma clara e organizada", 
+      "Estimulo a aprendizagem autónoma dos/as alunos/as", 
+      "Motivo os/as alunos/as na aula", 
+      "Adapto os conteúdos e actividades às dificuldades de aprendizagem", 
+      "O meu sistema de avaliação é objectivo", 
+      "Crio um bom ambiente de trabalho na aula, promovendo o desenvolvimento pessoal e emocional dos/as alunos/as", 
+      "Estabeleço uma comunicação fluida e cordial com os/as alunos/as", 
+      "Corrijo pontualmente as atividades e tarefas propostas durante as aulas", 
+      "Em geral, o meu trabalho como docente é o adequado"
+    ];
+    
+    const legendas = ["Muito Fraco/Nunca", "Pouco/Quase Nunca", "Às vezes", "Bastante/Quase sempre", "Muito/Sempre"];
+    const container = document.getElementById("perguntasInjetadas");
+    
+    perguntas.forEach((texto, i) => {
+      let opts = "";
+      [1,2,3,4,5].forEach((v, idx) => {
+        opts += `<div class="option-item"><input type="radio" id="p${i+1}_${v}" name="p${i+1}" value="${v}" required><label for="p${i+1}_v${v}"><div class="radio-button">${v}</div><div class="label-text">${legendas[idx]}</div></label></div>`;
+      });
+      container.innerHTML += `<div class="pergunta-card"><span class="pergunta-texto">${i+1}. ${texto}</span><div class="options-grid">${opts}</div></div>`;
+    });
+    
+    // CAPTURA DO FORMULÁRIO E ENVIO VIA API PARA O GOOGLE SHEETS
+    document.getElementById("surveyForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true; 
+      btn.innerText = "A GUARDAR...";
+      
+      // Envio dos dados usando FormData e o método Fetch compatível com o GitHub
+      fetch(scriptURL, { 
+        method: 'POST', 
+        body: new FormData(this), 
+        mode: 'no-cors' 
+      })
+      .then(() => {
+        document.getElementById("formContent").style.display = "none";
+        document.getElementById("successArea").style.display = "block";
+        window.scrollTo(0,0);
+      })
+      .catch(error => {
+        console.error('Erro:', error);
+        alert('Ocorreu um erro ao submeter as respostas. Por favor, tente novamente.');
+        btn.disabled = false;
+        btn.innerText = "Finalizar Submissão";
+      });
+    });
+  </script>
+</body>
+</html>
